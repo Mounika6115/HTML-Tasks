@@ -1,62 +1,175 @@
-<!-- Topic :- Lists -->
-<!-- Task :- Create a restaurant menu card using Lists -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telugu Music Hub</title>
 
- <!DOCTYPE html>
- <html lang="en">
- <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
- </head>
- <body>
-    <h1>Mouni restaurant</h1>
-    <h2>Starters</h2>
-    <ul>
-        <li>Veg Manchuria-Rs.180</li>
-        <li>Paneer Tikka-Rs.200</li>
-        <li>Spring Rolls-Rs.150</li>
-        <li>Veg Pakoda-Rs.50</li>
-        <li>Veg Cutlet-Rs.40</li>
-        <li>French Fries-Rs.330</li>
-        <li>Onion Rings-Rs.50</li>
-        <li>Crispy Corn-Rs.60</li> 
-    </ul>
-    <h2>Main Course</h2>
-    <ol>
-       <li>Veg Biryani - Rs.250</li>
-       <li>Butter Naan - Rs.50</li>
-       <li>Veg Fried Rice - Rs.180</li>
-       <li>Kadai Paneer - Rs.280</li>
-       <li>Roti - Rs.30</li>
-       <li>Chicken Biryani - Rs.320</li>
-       <li>Chilli Chicken - Rs.260</li>
-       <li>Mutton Biryani - Rs.380</li>
-</ol>
-    <h2>Desserts</h2>
-    <ul>
-       <li>Gulab Jamun - Rs.80</li>
-       <li>Rasmalai - Rs.100</li>
-       <li>Ice Cream - Rs.90</li>
-       <li>Chocolate Brownie - Rs.150</li>
-       <li>Kulfi - Rs.70</li>
-       <li>Falooda - Rs.120</li>
-       <li>Chocolate Cake - Rs.180</li>
-       <li>Cheesecake - Rs.200</li>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
 
-    </ul>
-    <h2>Beverages</h2>
-   <ol>
-      <li>Fresh Lime Soda - Rs.70</li>
-      <li>Mango Juice - Rs.120</li>
-      <li>Orange Juice - Rs.110</li>
-      <li>Watermelon Juice - Rs.100</li>
-      <li>Cold Coffee - Rs.140</li>
-      <li>Lemon Tea - Rs.50</li>
-      <li>Masala Chai - Rs.40</li>
-      <li>Mineral Water - Rs.30</li>
-   </ol>
-  <h3><b>Thank Youuuuu! Visit Again</b></h3>
- </body>
- </html>
+body{
+    background:#f4f4f4;
+}
 
- 
+header{
+    background:#008000;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#006400;
+    text-align:center;
+    padding:12px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+}
+
+.search{
+    text-align:center;
+    margin:25px;
+}
+
+.search input{
+    width:60%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+    padding:15px;
+}
+
+.card h2{
+    color:green;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.card p{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+iframe{
+    width:100%;
+    height:220px;
+    border:none;
+    border-radius:8px;
+}
+
+footer{
+    background:#008000;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🎵 Telugu Music Hub</h1>
+<p>Enjoy Telugu Music Videos</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Latest</a>
+<a href="#">Albums</a>
+<a href="#">Videos</a>
+<a href="#">Contact</a>
+</nav>
+
+<div class="search">
+<input type="text" id="search" placeholder="Search Movies...">
+</div>
+
+<div class="container" id="musicContainer">
+
+<div class="card">
+<h2>Pushpa 2</h2>
+<p>Official Teaser</p>
+<iframe src="https://www.youtube.com/embed/aKJRmWnRXrw" allowfullscreen></iframe>
+</div>
+
+<div class="card">
+<h2>RRR</h2>
+<p>Naatu Naatu</p>
+<iframe src="https://www.youtube.com/embed/OsU0CGZoV8E" allowfullscreen></iframe>
+</div>
+
+<div class="card">
+<h2>Salaar</h2>
+<p>Official Trailer</p>
+<iframe src="https://www.youtube.com/embed/4GPvYMKtrtI" allowfullscreen></iframe>
+</div>
+
+<div class="card">
+<h2>Devara</h2>
+<p>Official Glimpse</p>
+<iframe src="https://www.youtube.com/embed/ihN5-zLJg1U" allowfullscreen></iframe>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Telugu Music Hub | Created for Educational Purpose</p>
+</footer>
+
+<script>
+
+const search=document.getElementById("search");
+
+search.addEventListener("keyup",function(){
+
+let value=search.value.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(function(card){
+
+let text=card.innerText.toLowerCase();
+
+if(text.includes(value)){
+card.style.display="block";
+}
+else{
+card.style.display="none";
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
